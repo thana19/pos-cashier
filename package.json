@@ -5,12 +5,24 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "cf:build": "npx opennextjs-cloudflare build",
+    "cf:preview": "npx opennextjs-cloudflare build && npx wrangler dev",
+    "deploy:uat": "npm run cf:build && npx wrangler deploy --env uat",
+    "deploy:prd": "npm run cf:build && npx wrangler deploy"
   },
   "dependencies": {
+    "@cloudflare/workers-types": "^4.20260519.1",
+    "@noble/hashes": "^2.2.0",
+    "@opennextjs/cloudflare": "^1.19.10",
+    "better-auth": "^1.6.11",
+    "drizzle-kit": "^0.31.10",
+    "drizzle-orm": "^0.45.2",
+    "lucide-react": "^1.16.0",
     "next": "16.2.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "wrangler": "^4.93.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

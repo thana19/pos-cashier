@@ -1,0 +1,38 @@
+name = "pos-cashier"
+main = ".open-next/worker.js"
+compatibility_date = "2025-05-16"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "pos-cashier"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pos-db"
+database_id = "42aa6c4a-800d-462d-ab93-63cf4e610817"
+
+[[routes]]
+pattern = "pos.thana.in.th"
+custom_domain = true
+
+[env.uat]
+name = "pos-cashier-uat"
+workers_dev = true
+
+[env.uat.assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[env.uat.services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "pos-cashier-uat"
+
+[[env.uat.d1_databases]]
+binding = "DB"
+database_name = "pos-db"
+database_id = "42aa6c4a-800d-462d-ab93-63cf4e610817"
